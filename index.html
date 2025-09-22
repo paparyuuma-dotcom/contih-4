@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYUUMA VAN ASHVYR</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Hujan */
+  .rain {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0));
+    animation: fall linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes fall {0% {transform: translateY(-100px);} 100% {transform: translateY(100vh);}}
+
+  /* Partikel emas / glitter */
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: gold;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: particleMove linear infinite;
+    filter: blur(1px);
+  }
+  @keyframes particleMove {
+    0% {transform: translateY(0) scale(0.5); opacity:0;}
+    50% {opacity:1;}
+    100% {transform: translateY(100vh) scale(1); opacity:0;}
+  }
+
+  /* Lightning / kilatan cahaya */
+  #lightning {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background:white; opacity:0; z-index:998;
+  }
+
+  .container {
+    position: relative; z-index:2; padding:20px; text-align:center;
+  }
+
+  h1 {
+    font-size: 3em;
+    color: gold;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffdd55, 0 0 30px #fff;
+    margin-bottom: 30px;
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer {
+    0%,100% {text-shadow: 0 0 10px #ffd700,0 0 20px #ffdd55,0 0 30px #fff;}
+    50% {text-shadow: 0 0 20px #fff,0 0 40px #ffd700,0 0 60px #ffdd55;}
+  }
+
+  .profiles {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .profile img {
+    width:150px; height:150px;
+    border-radius:50%;
+    border:3px solid gold;
+    cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+    filter: drop-shadow(0 0 15px gold);
+  }
+  .profile img:hover {
+    transform: scale(1.2) rotate(5deg);
+    box-shadow:0 0 35px gold,0 0 50px white;
+    filter: drop-shadow(0 0 25px gold);
+  }
+
+  .payment {
+    margin-top:20px;
+  }
+  .payment button, .payment img {
+    cursor:pointer;
+    margin:10px;
+    border-radius:10px;
+    transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+    filter: drop-shadow(0 0 10px gold);
+  }
+  .payment button:hover, .payment img:hover {
+    transform: scale(1.1);
+    box-shadow:0 0 35px gold,0 0 50px white;
+    filter: drop-shadow(0 0 20px gold);
+  }
+  .copy-btn {
+    background: gold; color:black; border:none; padding:10px 20px; font-weight:bold; border-radius:10px;
+  }
+
+  #blackout {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background:#000; display:flex; justify-content:center; align-items:center;
+    font-size:10em; color:#fff; display:none; z-index:999; font-family:monospace;
+  }
+</style>
+</head>
+<body>
+
+<div id="lightning"></div>
+
+<div class="container">
+  <h1>RYUUMA VAN ASHVYR</h1>
+  <div class="profiles">
+    <div class="profile">
+      <img src="https://files.catbox.moe/oq2stg.jpg" onclick="goClick('https://wa.me//6285187505482', this)">
+    </div>
+    <div class="profile">
+      <img src="https://files.catbox.moe/uoicry.jpg" onclick="goClick('https://chat.whatsapp.com/JYNjatjDx5i0tfDCWql9Yh', this)">
+    </div>
+    <div class="profile">
+      <img src="https://files.catbox.moe/uoicry.jpg" onclick="goClick('https://chat.whatsapp.com/H4kR0fhvyRn3qpbWFJU2pc?mode=ems_copy_t', this)">
+    </div>
+  </div>
+
+  <div class="payment">
+    <div>
+      <button class="copy-btn" onclick="copyClick('085706645429', this)">Salin DANA: 085706645429</button>
+    </div>
+    <div>
+      <img src="https://files.catbox.moe/nh45yl.jpg" width="150" onclick="goClick('https://wa.me/p/31389360454044682/6285187505482', this)">
+    </div>
+  </div>
+</div>
+
+<div id="blackout">🖕</div>
+
+<script>
+  function copyClick(text, elem){
+    navigator.clipboard.writeText(text).then(()=>{
+      createClickEffect(elem);
+      alert('Nomor DANA disalin!');
+    });
+  }
+
+  function goClick(url, elem){
+    createClickEffect(elem);
+    setTimeout(()=>{ window.location.href = url; }, 150);
+  }
+
+  function createClickEffect(elem){
+    let rect = elem.getBoundingClientRect();
+    for(let i=0;i<20;i++){
+      let part=document.createElement('div');
+      part.className='particle';
+      part.style.left=rect.left + rect.width/2 + (Math.random()*60-30) +'px';
+      part.style.top=rect.top + rect.height/2 + (Math.random()*60-30) +'px';
+      part.style.width=part.style.height=(3+Math.random()*3)+'px';
+      part.style.animationDuration=(0.5+Math.random())+'s';
+      document.body.appendChild(part);
+      setTimeout(()=>{part.remove();},1500);
+    }
+    // Lightning flash on click
+    let lightning=document.getElementById('lightning');
+    lightning.style.opacity=0.9;
+    setTimeout(()=>{lightning.style.opacity=0},80);
+  }
+
+  // Hujan
+  for(let i=0;i<150;i++){
+    let rain=document.createElement('div'); rain.className='rain';
+    rain.style.left=Math.random()*100+'vw';
+    rain.style.animationDuration=(0.5+Math.random()*0.5)+'s';
+    rain.style.height=(5+Math.random()*15)+'px';
+    document.body.appendChild(rain);
+  }
+
+  // Glitter emas acak
+  for(let i=0;i<100;i++){
+    let p=document.createElement('div'); p.className='particle';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(p);
+  }
+
+  // Blackout berkala
+  setInterval(()=>{
+    let blackout=document.getElementById('blackout');
+    blackout.style.display='flex';
+    setTimeout(()=>{blackout.style.display='none'},2000);
+  },10000);
+
+  // Lightning acak
+  setInterval(()=>{
+    let lightning=document.getElementById('lightning');
+    lightning.style.opacity=0.8;
+    setTimeout(()=>{lightning.style.opacity=0},100);
+  },4000);
+</script>
+
+</body>
+</html>
